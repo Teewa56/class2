@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 2: Smart Contracts & dApps - Marvellous Ogunode</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 4rem;
+            box-sizing: border-box;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .highlight-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .nav-button {
+            position: fixed;
+            bottom: 2rem;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .nav-button:hover {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        #prevBtn { left: 2rem; }
+        #nextBtn { right: 2rem; }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #38bdf8;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        .term-badge {
+            display: inline-block;
+            background: #334155;
+            color: #38bdf8;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0.4rem;
+            font-size: 0.9rem;
+            margin: 0.2rem;
+            border: 1px solid #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide active">
+        <h3 class="text-sky-400 font-semibold mb-2">Introduction to Blockchain Development</h3>
+        <h1 class="text-7xl font-bold mb-6">Class 2: Smart Contracts, dApps & Core Terminology</h1>
+        <p class="text-2xl text-slate-400 mb-12">Building the blocks of the decentralized ecosystem.</p>
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-sky-500 flex items-center justify-center font-bold">MO</div>
+            <div>
+                <p class="font-semibold">Instructor: Marvellous Ogunode</p>
+                <p class="text-sm text-slate-500">May 2026 Cohort</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Part 1 - Smart Contracts -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-8 gradient-text">Part 1: What is a Smart Contract?</h2>
+        <div class="grid grid-cols-2 gap-12">
+            <div>
+                <p class="text-xl leading-relaxed text-slate-300 mb-6">
+                    A "Smart Contract" is simply a program that runs on the Ethereum blockchain. It's a collection of code (functions) and data (state) that resides at a specific address.
+                </p>
+                <ul class="space-y-4 text-lg">
+                    <li class="flex items-start gap-3">
+                        <span class="text-sky-400 mt-1">▹</span>
+                        <span><strong>Deterministic:</strong> Same input always yields same output.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-sky-400 mt-1">▹</span>
+                        <span><strong>Immutable:</strong> Cannot be changed once deployed.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-sky-400 mt-1">▹</span>
+                        <span><strong>Self-Executing:</strong> Logic runs automatically when triggered.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="highlight-card code-font text-sm border-sky-500/30 bg-slate-900">
+                <p class="text-slate-500 mb-2">// A simple conceptual look</p>
+                <p><span class="text-pink-500">contract</span> <span class="text-yellow-400">VendingMachine</span> {</p>
+                <p class="ml-4"><span class="text-sky-400">mapping</span>(address => uint) <span class="text-blue-300">balances</span>;</p>
+                <p class="ml-4 mt-2"><span class="text-pink-500">function</span> <span class="text-yellow-400">purchase</span>() <span class="text-pink-500">external payable</span> {</p>
+                <p class="ml-8"><span class="text-sky-400">require</span>(msg.value >= 1 <span class="text-sky-400">ether</span>);</p>
+                <p class="ml-8 text-blue-300">balances[msg.sender] += 1;</p>
+                <p class="ml-4">}</p>
+                <p>}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Part 2 - The EVM -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-8 gradient-text">Part 2: The EVM (World Computer)</h2>
+        <div class="grid grid-cols-3 gap-6">
+            <div class="highlight-card">
+                <h4 class="text-sky-400 font-bold mb-3 uppercase text-sm">Execution</h4>
+                <p class="text-slate-300">The Ethereum Virtual Machine is a single entity maintained by thousands of connected nodes.</p>
+            </div>
+            <div class="highlight-card">
+                <h4 class="text-sky-400 font-bold mb-3 uppercase text-sm">Bytecode</h4>
+                <p class="text-slate-300">Solidity is for humans; the EVM reads <strong>Bytecode</strong>. Opcodes (ADD, PUSH, SSTORE) execute logic.</p>
+            </div>
+            <div class="highlight-card">
+                <h4 class="text-sky-400 font-bold mb-3 uppercase text-sm">Gas</h4>
+                <p class="text-slate-300">Computation is not free. Gas prevents the "Infinite Loop" attack and allocates resources.</p>
+            </div>
+        </div>
+        <div class="mt-12 p-6 bg-amber-500/10 border border-amber-500/20 rounded-xl">
+            <p class="text-center italic text-amber-200">"The EVM is to Ethereum what the CPU is to a computer, but shared globally."</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Part 3 - Anatomy of a dApp -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-8 gradient-text">Part 3: Anatomy of a dApp</h2>
+        <div class="flex flex-col gap-6 max-w-4xl mx-auto">
+            <div class="flex items-center gap-8">
+                <div class="w-32 py-4 bg-sky-600 rounded text-center font-bold">FRONTEND</div>
+                <div class="flex-1 p-4 bg-slate-800 rounded border border-slate-700">React, Next.js, Tailwind CSS (Standard Web Tech)</div>
+            </div>
+            <div class="flex justify-center text-sky-400">⬇ via Wallet (wagmi/viem) ⬇</div>
+            <div class="flex items-center gap-8">
+                <div class="w-32 py-4 bg-indigo-600 rounded text-center font-bold">INTERFACE</div>
+                <div class="flex-1 p-4 bg-slate-800 rounded border border-slate-700">ABI (Application Binary Interface) - The "Translator"</div>
+            </div>
+            <div class="flex justify-center text-indigo-400">⬇</div>
+            <div class="flex items-center gap-8">
+                <div class="w-32 py-4 bg-purple-600 rounded text-center font-bold">BACKEND</div>
+                <div class="flex-1 p-4 bg-slate-800 rounded border border-slate-700">Smart Contracts on the Blockchain (The "Database" & Logic)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Part 4 - Essential Glossary -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-6 gradient-text">Part 4: Core Glossary</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="space-y-4">
+                <div>
+                    <span class="term-badge">EOA</span>
+                    <p class="text-sm text-slate-400 mt-1">Externally Owned Account (Your MetaMask wallet, controlled by a private key).</p>
+                </div>
+                <div>
+                    <span class="term-badge">ABI</span>
+                    <p class="text-sm text-slate-400 mt-1">A JSON file that tells the frontend how to talk to the contract functions.</p>
+                </div>
+                <div>
+                    <span class="term-badge">Events</span>
+                    <p class="text-sm text-slate-400 mt-1">Logs stored on-chain that frontends "listen" to for updates.</p>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <span class="term-badge">ERC-20</span>
+                    <p class="text-sm text-slate-400 mt-1">The standard for fungible tokens (all units are identical, like $USDC).</p>
+                </div>
+                <div>
+                    <span class="term-badge">Composable</span>
+                    <p class="text-sm text-slate-400 mt-1">The ability for smart contracts to interact and build on each other like Lego bricks.</p>
+                </div>
+                <div>
+                    <span class="term-badge">Layer 2</span>
+                    <p class="text-sm text-slate-400 mt-1">Scaling solutions (Base, Arbitrum, Polygon) that settle to Mainnet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Assignment -->
+    <div class="slide">
+        <div class="text-center">
+            <h2 class="text-5xl font-bold mb-4 text-sky-400">Assignment #2</h2>
+            <p class="text-xl text-slate-400 mb-12">Due before Class 3 (Saturday, May 9)</p>
+        </div>
+        <div class="max-w-3xl mx-auto highlight-card border-amber-500/20">
+            <h3 class="text-2xl font-semibold mb-4 underline">The Blockchain Glossary Repo</h3>
+            <ul class="space-y-4 text-slate-300">
+                <li>• Create a new GitHub repository.</li>
+                <li>• Create a structured <strong>README.md</strong>.</li>
+                <li>• Define <strong>20 essential terms</strong> in your own words.</li>
+                <li>• Include: A definition + A real-world analogy + Example protocol.</li>
+                <li>• Required: <em>EOA, ABI, EVM, AMM, Gas, Composability, etc.</em></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <button class="nav-button" id="prevBtn">← Previous</button>
+    <button class="nav-button" id="nextBtn">Next →</button>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
